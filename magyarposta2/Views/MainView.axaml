@@ -1,0 +1,111 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:magyarposta2.ViewModels"
+             xmlns:asd="clr-namespace:magyarposta2"
+             mc:Ignorable="d"
+             d:DesignWidth="800"
+             d:DesignHeight="450"
+             x:Class="magyarposta2.Views.MainView"
+             x:DataType="vm:MainViewModel">
+
+    <Grid Background="LightBlue">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+
+        <Grid Grid.Column="0" Margin="20">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0">
+                <StackPanel>
+
+                    <Label Content="Magyar Posta"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Margin="0,0,0,20"/>
+
+                    <Label Content="Csomag ID:"/>
+                    <TextBox Text="{Binding IdInput}" Margin="0,0,0,10"/>
+
+                    <Label Content="Csomag Neve:"/>
+                    <TextBox Text="{Binding NameInput}" Margin="0,0,0,10"/>
+
+                    <Label Content="Feladas ideje:"/>
+                    <Calendar SelectionMode="SingleDate"
+                              SelectedDate="{Binding SentDate}"
+                              Height="220"
+                              Margin="0,0,0,5"/>
+
+                    <TextBlock Text="{Binding Sent}" Margin="0,0,0,10"/>
+
+                    <Label Content="Honnan:"/>
+                    <TextBox Text="{Binding SentFromInput}" Margin="0,0,0,10"/>
+
+                    <Label Content="Hova:"/>
+                    <TextBox Text="{Binding DestinationInput}" Margin="0,0,0,10"/>
+
+                    <Label Content="Csomag allapota:"/>
+                    <ComboBox SelectedItem="{Binding StatusInput}"
+                              Margin="0,0,0,10">
+                        <x:String>Feldolgozas alatt</x:String>
+                        <x:String>Kiszallitas alatt</x:String>
+                        <x:String>Kiszallitva</x:String>
+                        <x:String>Torolve</x:String>
+                    </ComboBox>
+
+                    <Label Content="Csomag ara:"/>
+                    <TextBox Text="{Binding PriceInput}" Margin="0,0,0,10"/>
+
+                    <Label Content="Csomag erkezesi ideje (nap):"/>
+                    <TextBox Text="{Binding DaysToArriveInput}"
+                             Margin="0,0,0,20"/>
+
+                </StackPanel>
+            </ScrollViewer>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,*,*"
+                  Margin="0,10,0,0">
+
+                <Button Grid.Column="0"
+                        Command="{Binding AddPackageCommand}"
+                        Content="Hozzaadas"/>
+
+            </Grid>
+        </Grid>
+
+        <ScrollViewer Grid.Column="1" Margin="10">
+            <ItemsControl ItemsSource="{Binding Packages}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <asd:UserControl1/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <DockPanel>
+    <Menu DockPanel.Dock="Top">
+      <MenuItem Header="Mentes">
+        <MenuItem Header="Mentes mind" Command="{Binding SaveCommand}"/>
+        <Separator/>
+        <MenuItem Header="Mentes (Feldolgozas alatt)" Command="{Binding SaveOnlyOnProcessing}"/>
+          <Separator/>
+        <MenuItem Header="Mentes (Kiszallitas alatt)" Command="{Binding SaveOnlyOnArrive}"/>
+          <Separator/>
+        <MenuItem Header="Mentes (Kiszallitva)" Command="{Binding SaveOnlyOnArrived}"/>
+          <Separator/>
+        <MenuItem Header="Mentes (Torolve)" Command="{Binding SaveOnDeleted}"/>
+      </MenuItem>
+    <MenuItem Header="Betoltes" Command="{Binding LoadCommand}"></MenuItem>
+    </Menu>
+    <TextBlock/>
+  </DockPanel>
+    
+    </Grid>
+</UserControl>
