@@ -20,23 +20,23 @@
                 <TextBox Text="{Binding IdInput}" Margin="0,0,0,10"/>
                 <Label Content="Csomag Neve:"/>
                 <TextBox Text="{Binding NameInput}" Margin="0,0,0,10"/>
-                <Label Content="Feladás ideje:"/>
+                <Label Content="Feladas ideje:"/>
                 <Calendar SelectionMode="SingleDate" SelectedDate="{Binding SentDate}" Height="220" Margin="0,0,0,5"/>
                 <TextBlock Text="{Binding Sent}" Margin="0,0,0,10"/>
                 <Label Content="Honnan:"/>
                 <TextBox Text="{Binding SentFromInput}" Margin="0,0,0,10"/>
                 <Label Content="Hova:"/>
                 <TextBox Text="{Binding DestinationInput}" Margin="0,0,0,10"/>
-                <Label Content="Csomag állapota:"/>
+                <Label Content="Csomag allapota:"/>
                 <ComboBox Width="392" SelectedItem="{Binding StatusInput}" Margin="0,0,0,10">
                     <x:String>Feldolgozas alatt</x:String>
                     <x:String>Kiszallitas alatt</x:String>
                     <x:String>Kiszallitva</x:String>
                     <x:String>Torolve</x:String>
                 </ComboBox>
-                <Label Content="Csomag ára:"/>
+                <Label Content="Csomag ara:"/>
                 <TextBox Text="{Binding PriceInput}" Margin="0,0,0,10"/>
-                <Label Content="Csomag érkezési ideje (nap):"/>
+                <Label Content="Csomag erkezesi ideje (nap):"/>
                 <TextBox Text="{Binding DaysToArriveInput}" Margin="0,0,0,20"/>
             </StackPanel>
         </ScrollViewer>
@@ -44,7 +44,7 @@
         <Grid Grid.Row="1" ColumnDefinitions="*">
             <Button Width="392" HorizontalContentAlignment="Center"
                     Command="{Binding AddPackageCommand}"
-                    Content="Hozzáadás"/>
+                    Content="Hozzaadas"/>
         </Grid>
 
         <ScrollViewer Grid.Row="2" Margin="0,10,0,0">
@@ -59,18 +59,18 @@
 
         <DockPanel LastChildFill="False">
             <Menu DockPanel.Dock="Top">
-                <MenuItem Header="Mentés">
-                    <MenuItem Header="Mentés mind" Command="{Binding SaveCommand}"/>
+                <MenuItem Header="Mentes">
+                    <MenuItem Header="Mentes mind" Command="{Binding SaveCommand}"/>
                     <Separator/>
-                    <MenuItem Header="Mentés (Feldolgozás alatt)" Command="{Binding SaveOnlyOnProcessing}"/>
+                    <MenuItem Header="Mentes (Feldolgozas alatt)" Command="{Binding SaveOnlyOnProcessing}"/>
                     <Separator/>
-                    <MenuItem Header="Mentés (Kiszállítás alatt)" Command="{Binding SaveOnlyOnArrive}"/>
+                    <MenuItem Header="Mentes (Kiszallitas alatt)" Command="{Binding SaveOnlyOnArrive}"/>
                     <Separator/>
-                    <MenuItem Header="Mentés (Kiszállítva)" Command="{Binding SaveOnlyOnArrived}"/>
+                    <MenuItem Header="Mentes (Kiszallitva)" Command="{Binding SaveOnlyOnArrived}"/>
                     <Separator/>
-                    <MenuItem Header="Mentés (Törölve)" Command="{Binding SaveOnDeleted}"/>
+                    <MenuItem Header="Mentes (Torolve)" Command="{Binding SaveOnDeleted}"/>
                 </MenuItem>
-                <MenuItem Header="Betöltés" Command="{Binding LoadCommand}"/>
+                <MenuItem Header="Betoltes" Command="{Binding LoadCommand}"/>
             </Menu>
         </DockPanel>
     </Grid>
